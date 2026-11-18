@@ -1,0 +1,103 @@
+/*
+ * qtplasmac_flamecut.style  --  FlameCut style layer
+ *
+ * Applied by qtplasmac_flamecut_handler.py on top of the stock qtplasmac.style.
+ * The color words below are the same tokens the stock style uses; they are replaced with the
+ * colors chosen on the Settings tab (stored in the [COLOR_OPTIONS_FLAMECUT] section of the machine .prefs file):
+ *     foregnd   Foreground      highlight  Highlight       backgnd  Background
+ *     backalt   Background Alt  frames     Frames
+ * Colors left as hex (#4B96D8, #100F0D) are fixed.
+ * Per-machine tweaks go in <config dir>/qtplasmac_flamecut_custom.qss (optional, applied last).
+ */
+/****** LABEL ************/
+#material_settings {
+    color: backgnd;
+    background: foregnd;
+    border-top-left-radius: 2px;
+    border-top-right-radius: 2px }
+
+/****** MATERIAL LABEL ************/
+#material_label {
+    color: foregnd;
+    background: backgnd;
+    border-top-left-radius: 2px }
+
+/****** VELOCITY LABELS ************/
+#velocity_label {
+    color: foregnd;
+    background: backgnd }
+
+#velocity_show {
+    color: foregnd;
+    background: backgnd;
+    border-top-right-radius: 2px }
+
+    /****** Material DRO ************/
+#material_thickness_dro, #cut_amps_dro, #material_type_dro,
+#material_cut_process_dro {
+    border: 1px solid frames;
+    border-radius: 4;
+    margin: 0 0 0 0;
+    font: 14pt }
+
+/****** Indicator Light ************/
+#programStateLabel {
+    border: 2px solid frames;
+    border-radius: 12;
+    margin: 2 2 2 2;
+    font: 11pt }
+
+/****** Homed Light ************/
+#labelMachineHomed {
+    border: 2px solid frames;
+    border-radius: 12;
+    margin: 2 2 2 2;
+    font: 8pt }
+
+/****** G54 Zero Light ************/
+#labelAtG54Zero {
+    border: 2px solid frames;
+    border-radius: 12;
+    margin: 2 2 2 2;
+    font: 8pt }
+
+/****** Sparks Label************/
+#label_sparks {
+    margin: 2 4 4 4;
+}
+
+/****** QtPlasmaC Frame************/
+#frame_QtPlasmaC {
+    border: 1px solid #4B96D8;
+    border-radius: 1;
+    background: #2a2a2a;
+    margin: 1 1 1 1;
+}
+
+/****** FRAME ************/
+#material_frame, #button_frame, #user_button_frame, #frame_57 {
+    border: 1px solid frames;
+    background: backalt;
+    border-radius: 4px }
+
+/****** LABEL ************/
+#material_settings, #op_button_label, #user_button_label {
+    color: backalt;
+    background: frames;
+    border-top-left-radius: 2px;
+    border-top-right-radius: 2px }
+
+/****** MATERIAL SELECTOR ************/
+QComboBox#material_selector {
+    color: foregnd;
+    background: backalt;
+    border: none;
+    border-radius: 0;
+    height: 16px }
+
+/****** ARC VOLTAGE ************/
+#arc_voltage {
+    border: 1px solid frames;
+    border-radius: 4;
+    margin: 0 0 0 0;
+    font: 32pt }
