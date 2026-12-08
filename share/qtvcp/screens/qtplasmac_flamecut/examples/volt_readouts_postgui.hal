@@ -1,0 +1,19 @@
+# volt_readouts_postgui.hal - example: connects the three volt readouts of the volt_layout grid
+# Load it as a POSTGUI_HALFILE (the label pins only exist once the screen is running).
+#
+#   Material Set V:               qtplasmac.cut_volts_label
+#   Auto Sample V:                qtplasmac.target_volts_label
+#   Auto Sample - Material Set V: qtplasmac.target_material_label
+#
+# One sum2 is needed for the difference.  Add this to a HALFILE:   loadrt sum2 count=1
+#                                                                   addf sum2.0 servo-thread
+# (use the next free sum2 instance if you already load sum2 elsewhere and change the name below)
+
+setp sum2.0.gain0 1
+setp sum2.0.gain1 -1
+net thc-target plasmac.target-volts   => sum2.0.in0
+net plasmac:cut-volts                 => sum2.0.in1
+net target-vs-material sum2.0.out     => qtplasmac.target_material_label
+
+net thc-target        => qtplasmac.target_volts_label
+net plasmac:cut-volts => qtplasmac.cut_volts_label

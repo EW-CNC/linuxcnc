@@ -1,0 +1,11 @@
+[DISPLAY]
+DISPLAY = qtvcp -c qtplasmac qtplasmac_flamecut
+
+# optional: folder used by the Load Latest button
+[FLAMECUT]
+LATEST_FILE_DIR = ~/linuxcnc/nc_files
+
+# optional volts_guard add-on; keep these AFTER your other HALFILE / POSTGUI_HALFILE lines
+[HAL]
+HALFILE = volts_guard.hal
+POSTGUI_HALFILE = volts_guard_postgui.hal

@@ -1,0 +1,55 @@
+# volts_guard.hal - auto volts error stop and sample log source
+# Add to the ini:   HALFILE = volts_guard.hal                   (after the other HALFILE lines)
+#                   POSTGUI_HALFILE = volts_guard_postgui.hal   (after your other POSTGUI_HALFILE lines)
+#
+# Works only when Use Auto Volts is selected.  When plasmac sets the target voltage from the sample voltages it is
+# compared with the material voltage (plasmac.cut-volts).  If it is more than the Target Error percent away (either
+# direction) the program is paused through halui and the operator presses Resume.  Resume does NOT accept the
+# error: the check is made again at the next cut start.  Target Error is on the Parameters tab, thc_config frame;
+# 0 switches the stop off.
+# Every sample is also reported on volts-guard.0.sample-count / sample-target / sample-cut; the screen handler
+# writes each one to volts_guard_log.csv in the config folder.
+#
+# Pins:
+#   volts-guard.0.error            true after the check has stopped the cut, until Resume
+#   volts-guard.0.target-percent   difference in percent at the last sample
+# Signals used (made by qtplasmac_comp.hal and by the screen at startup): plasmac:cut-volts, plasmac:use-auto-volts,
+# plasmac:program-pause and plasmac:program-is-idle / -paused / -running.  thc-target is made here from
+# plasmac.target-volts, so this file must load AFTER the file that loads plasmac (qtplasmac_comp.hal).
+# Check with: halcmd show sig plasmac:cut-volts
+
+#===============================================================================
+# 1. COMPONENT
+#===============================================================================
+loadrt volts_guard
+addf volts-guard.0 servo-thread
+
+#===============================================================================
+# 2. SETTINGS
+#===============================================================================
+setp volts-guard.0.enable        1
+# target-limit comes from the screen (volts_guard_postgui.hal)
+
+#===============================================================================
+# 3. INPUTS
+#===============================================================================
+net thc-target plasmac.target-volts => volts-guard.0.target-volts
+net plasmac:cut-volts      => volts-guard.0.cut-volts
+net plasmac:program-is-paused  => volts-guard.0.program-is-paused
+net plasmac:program-is-running => volts-guard.0.program-is-running
+net plasmac:program-is-idle    => volts-guard.0.program-is-idle
+net plasmac:use-auto-volts   => volts-guard.0.use-auto-volts
+
+#===============================================================================
+# 4. PAUSE
+#===============================================================================
+# plasmac's own pause request now passes through the guard on its way to halui
+unlinkp halui.program.pause
+net plasmac:program-pause => volts-guard.0.pause-in
+net volts-guard-pause volts-guard.0.pause-out => halui.program.pause
+
+#===============================================================================
+# 5. ALERT PINS FOR THE SCREEN
+#===============================================================================
+net volts-guard-error        volts-guard.0.error
+net volts-guard-target-pct   volts-guard.0.target-percent

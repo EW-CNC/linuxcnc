@@ -1,0 +1,72 @@
+component volts_guard "Pauses the program when the auto volts target is too far from the material voltage";
+description """
+Works with Use Auto Volts only.  When QtPlasmaC sets plasmac.target-volts from the auto volts samples
+(target-volts going from 0 to a value) this component compares that target with the material voltage
+(plasmac.cut-volts).  If it is more than target-limit percent away, in either direction, the program is paused
+through the normal halui pause, so QtPlasmaC turns the torch off, raises it and waits for the operator to press
+Resume.  The check is made once per cut and has no persist time.  A target-limit of 0 switches the stop off.
+
+Every sample is also reported on sample-count, sample-target and sample-cut so the screen can log it, whether or not
+it caused a stop.  sample-count goes up by one for each sample, and sample-target and sample-cut are set just
+before it.
+
+The error pin stays true until the operator resumes.  Resuming does NOT accept the error: QtPlasmaC resamples after
+the pause (target-volts returns to 0), so the check is made again at the next cut start.  A bad torch tip must be
+fixed.  Idle clears everything.
+
+To let this component pause the program, QtPlasmaC's own pause request passes through it:
+connect plasmac.program-pause to pause-in, and pause-out to halui.program.pause.
+""";
+pin in  real target_volts "plasmac.target-volts";
+pin in  real cut_volts    "plasmac.cut-volts, the material voltage";
+pin in  bool use_auto_volts "plasmac.use-auto-volts, the check and the report are only made when this is true";
+pin in  bool program_is_paused  "halui.program.is-paused";
+pin in  bool program_is_running "halui.program.is-running";
+pin in  bool program_is_idle    "halui.program.is-idle";
+pin in  bool pause_in     "pause request from plasmac.program-pause";
+pin in  bool enable = true "false switches the stop off (samples are still reported)";
+pin in  real target_limit = 10.0 "percent difference from the material voltage that stops the cut, 0 = no stop";
+pin out bool pause_out    "connect to halui.program.pause";
+pin out bool error        "true after the check has stopped the cut, until the operator resumes";
+pin out real target_percent "difference between the auto volts target and the material voltage in percent, last sample";
+pin out sint sample_count "number of auto volts samples seen since the component was loaded";
+pin out real sample_target "auto volts target of the last sample";
+pin out real sample_cut    "material voltage at the last sample";
+variable double prev_target;
+variable int tripped;
+variable int pause_req;
+function _;
+include <rtapi_math.h>;
+license "GPL";
+;;
+FUNCTION(_) {
+    rtapi_bool sampled = target_volts > 0 && prev_target <= 0;
+    prev_target = target_volts;
+
+    /* job over: clear everything */
+    if (program_is_idle) {
+        tripped = 0;
+        pause_req = 0;
+    }
+
+    /* the operator resumed: drop the error, the check stays armed */
+    if (program_is_running && !program_is_paused && !pause_req) {
+        tripped = 0;
+    }
+
+    /* one shot when auto volts has just set the target */
+    if (sampled && use_auto_volts && !program_is_idle && cut_volts > 0) {
+        rtapi_real pct = fabs(target_volts - cut_volts) * 100.0 / cut_volts;
+        sample_target_set(target_volts);
+        sample_cut_set(cut_volts);
+        target_percent_set(pct);
+        sample_count_set(sample_count + 1);
+        if (enable && target_limit > 0 && pct > target_limit && !tripped) { tripped = 1; pause_req = 1; }
+    }
+
+    /* hold the request until halui reports the pause, as plasmac does */
+    if (program_is_paused) pause_req = 0;
+
+    if (pause_out != (pause_in || pause_req)) pause_out_set(pause_in || pause_req);
+    if (error != (rtapi_bool)tripped) error_set(tripped);
+}

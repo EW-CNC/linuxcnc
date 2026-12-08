@@ -1,0 +1,42 @@
+# Bench test of volts_guard on its own (RIP environment):  halrun -f volts_guard_test.hal
+loadrt threads name1=t1 period1=1000000
+loadrt volts_guard
+addf volts-guard.0 t1
+setp volts-guard.0.target-limit 10
+setp volts-guard.0.cut-volts 125
+setp volts-guard.0.program-is-running 1
+setp volts-guard.0.use-auto-volts 1
+start
+# 1 target 8% off: no stop, sample logged
+setp volts-guard.0.target-volts 135
+loadusr -w sleep 0.05
+show pin volts-guard.0.error         # expect FALSE
+show pin volts-guard.0.sample-count  # expect 1
+# 2 new sample 12% off: stop at once
+setp volts-guard.0.target-volts 0
+loadusr -w sleep 0.01
+setp volts-guard.0.target-volts 140
+loadusr -w sleep 0.02
+show pin volts-guard.0.pause-out     # expect TRUE
+show pin volts-guard.0.error         # expect TRUE
+show pin volts-guard.0.sample-count  # expect 2
+show pin volts-guard.0.sample-target # expect 140
+# 3 halui pauses: request drops, error stays until resume
+setp volts-guard.0.program-is-paused 1
+setp volts-guard.0.program-is-running 0
+loadusr -w sleep 0.05
+show pin volts-guard.0.pause-out     # expect FALSE
+show pin volts-guard.0.error         # expect TRUE
+# 4 resume: error clears; plasmac resamples (target back to 0)
+setp volts-guard.0.program-is-paused 0
+setp volts-guard.0.program-is-running 1
+setp volts-guard.0.target-volts 0
+loadusr -w sleep 0.05
+show pin volts-guard.0.error         # expect FALSE
+# 5 use-auto-volts false: no check, no report
+setp volts-guard.0.use-auto-volts 0
+setp volts-guard.0.target-volts 150
+loadusr -w sleep 0.05
+show pin volts-guard.0.error         # expect FALSE
+show pin volts-guard.0.sample-count  # expect 2
+exit

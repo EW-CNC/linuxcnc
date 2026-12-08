@@ -1,0 +1,3 @@
+# volts_guard_postgui.hal - connects the Parameters tab setting to volts_guard
+# The widget pin only exists once the screen is running, so this is a POSTGUI_HALFILE.
+net volts-target-limit  qtplasmac.volts_target_limit-f => volts-guard.0.target-limit
