@@ -3074,58 +3074,297 @@ EDGE</string>
                 <property name="frameShadow">
                  <enum>QFrame::Plain</enum>
                 </property>
-                <layout class="QVBoxLayout" name="verticalLayout_7" stretch="0,0">
+                <layout class="QVBoxLayout" name="verticalLayout_7" stretch="0,0,1">
                  <property name="spacing">
                   <number>2</number>
                  </property>
                  <property name="leftMargin">
-                  <number>0</number>
+                  <number>1</number>
                  </property>
                  <property name="topMargin">
-                  <number>0</number>
+                  <number>1</number>
                  </property>
                  <property name="rightMargin">
-                  <number>0</number>
+                  <number>1</number>
                  </property>
                  <property name="bottomMargin">
-                  <number>0</number>
+                  <number>1</number>
                  </property>
                  <item>
-                  <widget class="QFrame" name="frame_47">
+                  <widget class="QFrame" name="machine_frame">
+                   <property name="minimumSize">
+                    <size>
+                     <width>140</width>
+                     <height>0</height>
+                    </size>
+                   </property>
+                   <property name="maximumSize">
+                    <size>
+                     <width>16777215</width>
+                     <height>500</height>
+                    </size>
+                   </property>
                    <property name="frameShape">
-                    <enum>QFrame::StyledPanel</enum>
+                    <enum>QFrame::NoFrame</enum>
                    </property>
                    <property name="frameShadow">
-                    <enum>QFrame::Raised</enum>
+                    <enum>QFrame::Plain</enum>
                    </property>
-                   <layout class="QHBoxLayout" name="horizontalLayout_49" stretch="0">
+                   <layout class="QVBoxLayout" name="verticalLayout_8">
                     <property name="spacing">
-                     <number>2</number>
+                     <number>4</number>
                     </property>
                     <property name="leftMargin">
-                     <number>2</number>
+                     <number>0</number>
                     </property>
                     <property name="topMargin">
                      <number>0</number>
                     </property>
                     <property name="rightMargin">
-                     <number>2</number>
+                     <number>0</number>
                     </property>
                     <property name="bottomMargin">
-                     <number>2</number>
+                     <number>4</number>
                     </property>
                     <item>
-                     <widget class="QFrame" name="machine_frame">
+                     <widget class="QLabel" name="machine_label">
+                      <property name="sizePolicy">
+                       <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
+                        <horstretch>0</horstretch>
+                        <verstretch>0</verstretch>
+                       </sizepolicy>
+                      </property>
                       <property name="minimumSize">
                        <size>
-                        <width>140</width>
-                        <height>0</height>
+                        <width>0</width>
+                        <height>16</height>
                        </size>
                       </property>
                       <property name="maximumSize">
                        <size>
                         <width>16777215</width>
-                        <height>500</height>
+                        <height>16</height>
+                       </size>
+                      </property>
+                      <property name="text">
+                       <string>MACHINE</string>
+                      </property>
+                      <property name="alignment">
+                       <set>Qt::AlignCenter</set>
+                      </property>
+                     </widget>
+                    </item>
+                    <item>
+                     <widget class="QFrame" name="frame_31">
+                      <property name="frameShape">
+                       <enum>QFrame::NoFrame</enum>
+                      </property>
+                      <property name="frameShadow">
+                       <enum>QFrame::Plain</enum>
+                      </property>
+                      <layout class="QHBoxLayout" name="horizontalLayout_8">
+                       <property name="spacing">
+                        <number>4</number>
+                       </property>
+                       <property name="leftMargin">
+                        <number>4</number>
+                       </property>
+                       <property name="topMargin">
+                        <number>0</number>
+                       </property>
+                       <property name="rightMargin">
+                        <number>4</number>
+                       </property>
+                       <property name="bottomMargin">
+                        <number>0</number>
+                       </property>
+                       <item>
+                        <widget class="ActionButton" name="estop">
+                         <property name="sizePolicy">
+                          <sizepolicy hsizetype="Expanding" vsizetype="Preferred">
+                           <horstretch>0</horstretch>
+                           <verstretch>0</verstretch>
+                          </sizepolicy>
+                         </property>
+                         <property name="minimumSize">
+                          <size>
+                           <width>60</width>
+                           <height>40</height>
+                          </size>
+                         </property>
+                         <property name="maximumSize">
+                          <size>
+                           <width>16777215</width>
+                           <height>40</height>
+                          </size>
+                         </property>
+                         <property name="baseSize">
+                          <size>
+                           <width>0</width>
+                           <height>0</height>
+                          </size>
+                         </property>
+                         <property name="focusPolicy">
+                          <enum>Qt::ClickFocus</enum>
+                         </property>
+                         <property name="text">
+                          <string>ESTOP</string>
+                         </property>
+                         <property name="iconSize">
+                          <size>
+                           <width>0</width>
+                           <height>0</height>
+                          </size>
+                         </property>
+                         <property name="checkable">
+                          <bool>true</bool>
+                         </property>
+                         <property name="checked">
+                          <bool>false</bool>
+                         </property>
+                         <property name="indicator_option" stdset="0">
+                          <bool>false</bool>
+                         </property>
+                         <property name="indicator_HAL_pin_option" stdset="0">
+                          <bool>false</bool>
+                         </property>
+                         <property name="indicator_status_option" stdset="0">
+                          <bool>false</bool>
+                         </property>
+                         <property name="checked_state_text_option" stdset="0">
+                          <bool>false</bool>
+                         </property>
+                         <property name="on_color" stdset="0">
+                          <color>
+                           <red>255</red>
+                           <green>0</green>
+                           <blue>0</blue>
+                          </color>
+                         </property>
+                         <property name="off_color" stdset="0">
+                          <color>
+                           <red>0</red>
+                           <green>0</green>
+                           <blue>0</blue>
+                          </color>
+                         </property>
+                         <property name="indicator_size" stdset="0">
+                          <double>0.200000000000000</double>
+                         </property>
+                         <property name="true_state_string" stdset="0">
+                          <string/>
+                         </property>
+                         <property name="false_state_string" stdset="0">
+                          <string/>
+                         </property>
+                         <property name="is_estopped_status" stdset="0">
+                          <bool>true</bool>
+                         </property>
+                         <property name="estop_action" stdset="0">
+                          <bool>true</bool>
+                         </property>
+                         <property name="template_label_option" stdset="0">
+                          <bool>false</bool>
+                         </property>
+                         <property name="joint_number" stdset="0">
+                          <number>0</number>
+                         </property>
+                         <property name="incr_imperial_number" stdset="0">
+                          <double>0.010000000000000</double>
+                         </property>
+                         <property name="incr_mm_number" stdset="0">
+                          <double>0.025000000000000</double>
+                         </property>
+                         <property name="incr_angular_number" stdset="0">
+                          <double>-1.000000000000000</double>
+                         </property>
+                         <property name="toggle_float_option" stdset="0">
+                          <bool>false</bool>
+                         </property>
+                         <property name="float_num" stdset="0">
+                          <double>100.000000000000000</double>
+                         </property>
+                         <property name="float_alt_num" stdset="0">
+                          <double>50.000000000000000</double>
+                         </property>
+                         <property name="view_type_string" stdset="0">
+                          <string notr="true">p</string>
+                         </property>
+                         <property name="command_text_string" stdset="0">
+                          <string/>
+                         </property>
+                         <property name="ini_mdi_number" stdset="0">
+                          <number>0</number>
+                         </property>
+                         <property name="textTemplate" stdset="0">
+                          <string notr="true"/>
+                         </property>
+                         <property name="alt_textTemplate" stdset="0">
+                          <string notr="true">%1.2f mm</string>
+                         </property>
+                        </widget>
+                       </item>
+                       <item>
+                        <widget class="QPushButton" name="power">
+                         <property name="sizePolicy">
+                          <sizepolicy hsizetype="Expanding" vsizetype="Preferred">
+                           <horstretch>0</horstretch>
+                           <verstretch>0</verstretch>
+                          </sizepolicy>
+                         </property>
+                         <property name="minimumSize">
+                          <size>
+                           <width>60</width>
+                           <height>40</height>
+                          </size>
+                         </property>
+                         <property name="maximumSize">
+                          <size>
+                           <width>16777215</width>
+                           <height>40</height>
+                          </size>
+                         </property>
+                         <property name="baseSize">
+                          <size>
+                           <width>0</width>
+                           <height>0</height>
+                          </size>
+                         </property>
+                         <property name="focusPolicy">
+                          <enum>Qt::ClickFocus</enum>
+                         </property>
+                         <property name="toolTip">
+                          <string/>
+                         </property>
+                         <property name="text">
+                          <string>POWER</string>
+                         </property>
+                         <property name="iconSize">
+                          <size>
+                           <width>0</width>
+                           <height>0</height>
+                          </size>
+                         </property>
+                         <property name="checkable">
+                          <bool>true</bool>
+                         </property>
+                        </widget>
+                       </item>
+                      </layout>
+                     </widget>
+                    </item>
+                    <item>
+                     <widget class="QFrame" name="machine_buttons">
+                      <property name="sizePolicy">
+                       <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
+                        <horstretch>0</horstretch>
+                        <verstretch>0</verstretch>
+                       </sizepolicy>
+                      </property>
+                      <property name="maximumSize">
+                       <size>
+                        <width>16777215</width>
+                        <height>178</height>
                        </size>
                       </property>
                       <property name="frameShape">
@@ -3134,559 +3373,595 @@ EDGE</string>
                       <property name="frameShadow">
                        <enum>QFrame::Plain</enum>
                       </property>
-                      <layout class="QVBoxLayout" name="verticalLayout_8">
+                      <layout class="QVBoxLayout" name="verticalLayout_17">
                        <property name="spacing">
-                        <number>4</number>
+                        <number>6</number>
                        </property>
                        <property name="leftMargin">
-                        <number>0</number>
+                        <number>4</number>
                        </property>
                        <property name="topMargin">
                         <number>0</number>
                        </property>
                        <property name="rightMargin">
-                        <number>0</number>
-                       </property>
-                       <property name="bottomMargin">
                         <number>4</number>
                        </property>
+                       <property name="bottomMargin">
+                        <number>0</number>
+                       </property>
                        <item>
-                        <widget class="QLabel" name="machine_label">
+                        <widget class="QPushButton" name="run">
+                         <property name="enabled">
+                          <bool>false</bool>
+                         </property>
                          <property name="sizePolicy">
-                          <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
+                          <sizepolicy hsizetype="Expanding" vsizetype="Preferred">
                            <horstretch>0</horstretch>
                            <verstretch>0</verstretch>
                           </sizepolicy>
                          </property>
                          <property name="minimumSize">
                           <size>
-                           <width>0</width>
-                           <height>16</height>
+                           <width>60</width>
+                           <height>40</height>
                           </size>
                          </property>
                          <property name="maximumSize">
                           <size>
                            <width>16777215</width>
-                           <height>16</height>
+                           <height>40</height>
+                          </size>
+                         </property>
+                         <property name="focusPolicy">
+                          <enum>Qt::ClickFocus</enum>
+                         </property>
+                         <property name="text">
+                          <string>CYCLE START</string>
+                         </property>
+                        </widget>
+                       </item>
+                       <item>
+                        <widget class="ActionButton" name="pause_resume">
+                         <property name="enabled">
+                          <bool>false</bool>
+                         </property>
+                         <property name="sizePolicy">
+                          <sizepolicy hsizetype="Expanding" vsizetype="Preferred">
+                           <horstretch>0</horstretch>
+                           <verstretch>0</verstretch>
+                          </sizepolicy>
+                         </property>
+                         <property name="minimumSize">
+                          <size>
+                           <width>60</width>
+                           <height>40</height>
+                          </size>
+                         </property>
+                         <property name="maximumSize">
+                          <size>
+                           <width>16777215</width>
+                           <height>40</height>
+                          </size>
+                         </property>
+                         <property name="focusPolicy">
+                          <enum>Qt::ClickFocus</enum>
+                         </property>
+                         <property name="text">
+                          <string>CYCLE PAUSE</string>
+                         </property>
+                         <property name="indicator_option" stdset="0">
+                          <bool>false</bool>
+                         </property>
+                         <property name="indicator_HAL_pin_option" stdset="0">
+                          <bool>false</bool>
+                         </property>
+                         <property name="indicator_status_option" stdset="0">
+                          <bool>false</bool>
+                         </property>
+                         <property name="checked_state_text_option" stdset="0">
+                          <bool>false</bool>
+                         </property>
+                         <property name="python_command_option" stdset="0">
+                          <bool>false</bool>
+                         </property>
+                         <property name="on_color" stdset="0">
+                          <color>
+                           <red>255</red>
+                           <green>0</green>
+                           <blue>0</blue>
+                          </color>
+                         </property>
+                         <property name="shape_option" stdset="0">
+                          <number>0</number>
+                         </property>
+                         <property name="off_color" stdset="0">
+                          <color>
+                           <red>0</red>
+                           <green>0</green>
+                           <blue>0</blue>
+                          </color>
+                         </property>
+                         <property name="indicator_size" stdset="0">
+                          <double>0.300000000000000</double>
+                         </property>
+                         <property name="circle_diameter" stdset="0">
+                          <number>10</number>
+                         </property>
+                         <property name="right_edge_offset" stdset="0">
+                          <number>0</number>
+                         </property>
+                         <property name="top_edge_offset" stdset="0">
+                          <number>0</number>
+                         </property>
+                         <property name="corner_radius" stdset="0">
+                          <double>5.000000000000000</double>
+                         </property>
+                         <property name="height_fraction" stdset="0">
+                          <double>0.300000000000000</double>
+                         </property>
+                         <property name="width_fraction" stdset="0">
+                          <double>0.900000000000000</double>
+                         </property>
+                         <property name="true_state_string" stdset="0">
+                          <string notr="true">True</string>
+                         </property>
+                         <property name="false_state_string" stdset="0">
+                          <string notr="true">False</string>
+                         </property>
+                         <property name="true_python_cmd_string" stdset="0">
+                          <string notr="true">print&quot;true command&quot;</string>
+                         </property>
+                         <property name="false_python_cmd_string" stdset="0">
+                          <string notr="true">print&quot;false command&quot;</string>
+                         </property>
+                         <property name="invert_the_status" stdset="0">
+                          <bool>false</bool>
+                         </property>
+                         <property name="is_paused_status" stdset="0">
+                          <bool>false</bool>
+                         </property>
+                         <property name="is_estopped_status" stdset="0">
+                          <bool>false</bool>
+                         </property>
+                         <property name="is_on_status" stdset="0">
+                          <bool>false</bool>
+                         </property>
+                         <property name="is_idle_status" stdset="0">
+                          <bool>false</bool>
+                         </property>
+                         <property name="is_homed_status" stdset="0">
+                          <bool>false</bool>
+                         </property>
+                         <property name="is_flood_status" stdset="0">
+                          <bool>false</bool>
+                         </property>
+                         <property name="is_mist_status" stdset="0">
+                          <bool>false</bool>
+                         </property>
+                         <property name="is_block_delete_status" stdset="0">
+                          <bool>false</bool>
+                         </property>
+                         <property name="is_optional_stop_status" stdset="0">
+                          <bool>false</bool>
+                         </property>
+                         <property name="is_joint_homed_status" stdset="0">
+                          <bool>false</bool>
+                         </property>
+                         <property name="is_limits_overridden_status" stdset="0">
+                          <bool>false</bool>
+                         </property>
+                         <property name="is_manual_status" stdset="0">
+                          <bool>false</bool>
+                         </property>
+                         <property name="is_mdi_status" stdset="0">
+                          <bool>false</bool>
+                         </property>
+                         <property name="is_auto_status" stdset="0">
+                          <bool>false</bool>
+                         </property>
+                         <property name="is_spindle_stopped_status" stdset="0">
+                          <bool>false</bool>
+                         </property>
+                         <property name="is_spindle_fwd_status" stdset="0">
+                          <bool>false</bool>
+                         </property>
+                         <property name="is_spindle_rev_status" stdset="0">
+                          <bool>false</bool>
+                         </property>
+                         <property name="joint_number_status" stdset="0">
+                          <number>0</number>
+                         </property>
+                         <property name="run_action" stdset="0">
+                          <bool>false</bool>
+                         </property>
+                         <property name="pause_action" stdset="0">
+                          <bool>true</bool>
+                         </property>
+                         <property name="template_label_option" stdset="0">
+                          <bool>false</bool>
+                         </property>
+                         <property name="joint_number" stdset="0">
+                          <number>0</number>
+                         </property>
+                         <property name="incr_imperial_number" stdset="0">
+                          <double>0.010000000000000</double>
+                         </property>
+                         <property name="incr_mm_number" stdset="0">
+                          <double>0.025000000000000</double>
+                         </property>
+                         <property name="incr_angular_number" stdset="0">
+                          <double>-1.000000000000000</double>
+                         </property>
+                         <property name="toggle_float_option" stdset="0">
+                          <bool>false</bool>
+                         </property>
+                         <property name="float_num" stdset="0">
+                          <double>0.300000000000000</double>
+                         </property>
+                         <property name="float_alt_num" stdset="0">
+                          <double>50.000000000000000</double>
+                         </property>
+                         <property name="view_type_string" stdset="0">
+                          <string notr="true">P</string>
+                         </property>
+                         <property name="command_text_string" stdset="0">
+                          <string/>
+                         </property>
+                         <property name="ini_mdi_number" stdset="0">
+                          <number>0</number>
+                         </property>
+                         <property name="textTemplate" stdset="0">
+                          <string/>
+                         </property>
+                         <property name="alt_textTemplate" stdset="0">
+                          <string notr="true">%1.2f mm</string>
+                         </property>
+                        </widget>
+                       </item>
+                       <item>
+                        <widget class="QPushButton" name="abort">
+                         <property name="enabled">
+                          <bool>false</bool>
+                         </property>
+                         <property name="sizePolicy">
+                          <sizepolicy hsizetype="Expanding" vsizetype="Preferred">
+                           <horstretch>0</horstretch>
+                           <verstretch>0</verstretch>
+                          </sizepolicy>
+                         </property>
+                         <property name="minimumSize">
+                          <size>
+                           <width>60</width>
+                           <height>40</height>
+                          </size>
+                         </property>
+                         <property name="maximumSize">
+                          <size>
+                           <width>16777215</width>
+                           <height>40</height>
+                          </size>
+                         </property>
+                         <property name="focusPolicy">
+                          <enum>Qt::ClickFocus</enum>
+                         </property>
+                         <property name="toolTip">
+                          <string/>
+                         </property>
+                         <property name="text">
+                          <string>CYCLE STOP</string>
+                         </property>
+                        </widget>
+                       </item>
+                      </layout>
+                     </widget>
+                    </item>
+                   </layout>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QFrame" name="velocity_frame">
+                   <property name="maximumSize">
+                    <size>
+                     <width>16777215</width>
+                     <height>16777215</height>
+                    </size>
+                   </property>
+                   <layout class="QVBoxLayout" name="verticalLayout_3" stretch="1,0,1">
+                    <property name="spacing">
+                     <number>1</number>
+                    </property>
+                    <property name="leftMargin">
+                     <number>0</number>
+                    </property>
+                    <property name="topMargin">
+                     <number>0</number>
+                    </property>
+                    <property name="rightMargin">
+                     <number>0</number>
+                    </property>
+                    <property name="bottomMargin">
+                     <number>1</number>
+                    </property>
+                    <item>
+                     <widget class="QLabel" name="velocity_label_2">
+                      <property name="maximumSize">
+                       <size>
+                        <width>16777215</width>
+                        <height>16</height>
+                       </size>
+                      </property>
+                      <property name="text">
+                       <string>VELOCITY SETTINGS</string>
+                      </property>
+                      <property name="alignment">
+                       <set>Qt::AlignCenter</set>
+                      </property>
+                     </widget>
+                    </item>
+                    <item>
+                     <widget class="QFrame" name="machine_sliders">
+                      <property name="sizePolicy">
+                       <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
+                        <horstretch>0</horstretch>
+                        <verstretch>0</verstretch>
+                       </sizepolicy>
+                      </property>
+                      <property name="minimumSize">
+                       <size>
+                        <width>0</width>
+                        <height>160</height>
+                       </size>
+                      </property>
+                      <property name="maximumSize">
+                       <size>
+                        <width>16777215</width>
+                        <height>16777215</height>
+                       </size>
+                      </property>
+                      <property name="frameShadow">
+                       <enum>QFrame::Plain</enum>
+                      </property>
+                      <layout class="QHBoxLayout" name="horizontalLayout_4">
+                       <item>
+                        <widget class="QFrame" name="frame_4">
+                         <property name="sizePolicy">
+                          <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
+                           <horstretch>0</horstretch>
+                           <verstretch>0</verstretch>
+                          </sizepolicy>
+                         </property>
+                         <property name="frameShape">
+                          <enum>QFrame::NoFrame</enum>
+                         </property>
+                         <property name="frameShadow">
+                          <enum>QFrame::Plain</enum>
+                         </property>
+                         <layout class="QVBoxLayout" name="verticalLayout_9">
+                          <item>
+                           <widget class="QPushButton" name="feed_label">
+                            <property name="sizePolicy">
+                             <sizepolicy hsizetype="Minimum" vsizetype="Minimum">
+                              <horstretch>0</horstretch>
+                              <verstretch>0</verstretch>
+                             </sizepolicy>
+                            </property>
+                            <property name="maximumSize">
+                             <size>
+                              <width>41</width>
+                              <height>16777215</height>
+                             </size>
+                            </property>
+                            <property name="focusPolicy">
+                             <enum>Qt::ClickFocus</enum>
+                            </property>
+                            <property name="text">
+                             <string>FEED</string>
+                            </property>
+                           </widget>
+                          </item>
+                          <item>
+                           <widget class="StatusSlider" name="feed_slider">
+                            <property name="sizePolicy">
+                             <sizepolicy hsizetype="Preferred" vsizetype="Expanding">
+                              <horstretch>0</horstretch>
+                              <verstretch>0</verstretch>
+                             </sizepolicy>
+                            </property>
+                            <property name="minimumSize">
+                             <size>
+                              <width>0</width>
+                              <height>80</height>
+                             </size>
+                            </property>
+                            <property name="maximumSize">
+                             <size>
+                              <width>16777215</width>
+                              <height>16777215</height>
+                             </size>
+                            </property>
+                            <property name="focusPolicy">
+                             <enum>Qt::ClickFocus</enum>
+                            </property>
+                            <property name="maximum">
+                             <number>100</number>
+                            </property>
+                            <property name="tickPosition">
+                             <enum>QSlider::NoTicks</enum>
+                            </property>
+                            <property name="feed_rate" stdset="0">
+                             <bool>true</bool>
+                            </property>
+                           </widget>
+                          </item>
+                         </layout>
+                        </widget>
+                       </item>
+                       <item>
+                        <widget class="QFrame" name="frame_5">
+                         <property name="sizePolicy">
+                          <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
+                           <horstretch>0</horstretch>
+                           <verstretch>0</verstretch>
+                          </sizepolicy>
+                         </property>
+                         <property name="frameShape">
+                          <enum>QFrame::NoFrame</enum>
+                         </property>
+                         <property name="frameShadow">
+                          <enum>QFrame::Plain</enum>
+                         </property>
+                         <layout class="QVBoxLayout" name="verticalLayout_10">
+                          <item>
+                           <widget class="QPushButton" name="rapid_label">
+                            <property name="maximumSize">
+                             <size>
+                              <width>41</width>
+                              <height>16777215</height>
+                             </size>
+                            </property>
+                            <property name="focusPolicy">
+                             <enum>Qt::ClickFocus</enum>
+                            </property>
+                            <property name="text">
+                             <string>RAPID</string>
+                            </property>
+                           </widget>
+                          </item>
+                          <item>
+                           <widget class="StatusSlider" name="rapid_slider">
+                            <property name="sizePolicy">
+                             <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
+                              <horstretch>0</horstretch>
+                              <verstretch>0</verstretch>
+                             </sizepolicy>
+                            </property>
+                            <property name="minimumSize">
+                             <size>
+                              <width>0</width>
+                              <height>0</height>
+                             </size>
+                            </property>
+                            <property name="focusPolicy">
+                             <enum>Qt::ClickFocus</enum>
+                            </property>
+                            <property name="maximum">
+                             <number>100</number>
+                            </property>
+                           </widget>
+                          </item>
+                         </layout>
+                        </widget>
+                       </item>
+                       <item>
+                        <widget class="QFrame" name="frame_6">
+                         <property name="sizePolicy">
+                          <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
+                           <horstretch>0</horstretch>
+                           <verstretch>0</verstretch>
+                          </sizepolicy>
+                         </property>
+                         <property name="frameShape">
+                          <enum>QFrame::NoFrame</enum>
+                         </property>
+                         <property name="frameShadow">
+                          <enum>QFrame::Plain</enum>
+                         </property>
+                         <layout class="QVBoxLayout" name="verticalLayout_11">
+                          <item>
+                           <widget class="QPushButton" name="jogs_label">
+                            <property name="maximumSize">
+                             <size>
+                              <width>41</width>
+                              <height>16777215</height>
+                             </size>
+                            </property>
+                            <property name="focusPolicy">
+                             <enum>Qt::ClickFocus</enum>
+                            </property>
+                            <property name="text">
+                             <string>JOG</string>
+                            </property>
+                           </widget>
+                          </item>
+                          <item>
+                           <widget class="StatusSlider" name="jog_slider">
+                            <property name="sizePolicy">
+                             <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
+                              <horstretch>0</horstretch>
+                              <verstretch>0</verstretch>
+                             </sizepolicy>
+                            </property>
+                            <property name="minimumSize">
+                             <size>
+                              <width>0</width>
+                              <height>0</height>
+                             </size>
+                            </property>
+                            <property name="focusPolicy">
+                             <enum>Qt::ClickFocus</enum>
+                            </property>
+                            <property name="maximum">
+                             <number>100</number>
+                            </property>
+                            <property name="jograte_rate" stdset="0">
+                             <bool>true</bool>
+                            </property>
+                           </widget>
+                          </item>
+                         </layout>
+                        </widget>
+                       </item>
+                      </layout>
+                     </widget>
+                    </item>
+                    <item>
+                     <widget class="QFrame" name="frame_46">
+                      <property name="maximumSize">
+                       <size>
+                        <width>16777215</width>
+                        <height>60</height>
+                       </size>
+                      </property>
+                      <property name="frameShape">
+                       <enum>QFrame::NoFrame</enum>
+                      </property>
+                      <property name="frameShadow">
+                       <enum>QFrame::Plain</enum>
+                      </property>
+                      <property name="lineWidth">
+                       <number>0</number>
+                      </property>
+                      <layout class="QFormLayout" name="formLayout">
+                       <item row="0" column="0">
+                        <widget class="QLabel" name="cut_feed_label">
+                         <property name="sizePolicy">
+                          <sizepolicy hsizetype="Expanding" vsizetype="Preferred">
+                           <horstretch>0</horstretch>
+                           <verstretch>0</verstretch>
+                          </sizepolicy>
+                         </property>
+                         <property name="minimumSize">
+                          <size>
+                           <width>120</width>
+                           <height>0</height>
                           </size>
                          </property>
                          <property name="text">
-                          <string>MACHINE</string>
+                          <string>Set Feed IPM: </string>
                          </property>
                          <property name="alignment">
-                          <set>Qt::AlignCenter</set>
+                          <set>Qt::AlignBottom|Qt::AlignRight|Qt::AlignTrailing</set>
+                         </property>
+                         <property name="wordWrap">
+                          <bool>false</bool>
+                         </property>
+                         <property name="indent">
+                          <number>0</number>
                          </property>
                         </widget>
                        </item>
-                       <item>
-                        <widget class="QFrame" name="frame_31">
-                         <property name="frameShape">
-                          <enum>QFrame::NoFrame</enum>
-                         </property>
-                         <property name="frameShadow">
-                          <enum>QFrame::Plain</enum>
-                         </property>
-                         <layout class="QHBoxLayout" name="horizontalLayout_8">
-                          <property name="spacing">
-                           <number>4</number>
-                          </property>
-                          <property name="leftMargin">
-                           <number>4</number>
-                          </property>
-                          <property name="topMargin">
-                           <number>0</number>
-                          </property>
-                          <property name="rightMargin">
-                           <number>4</number>
-                          </property>
-                          <property name="bottomMargin">
-                           <number>0</number>
-                          </property>
-                          <item>
-                           <widget class="ActionButton" name="estop">
-                            <property name="sizePolicy">
-                             <sizepolicy hsizetype="Expanding" vsizetype="Preferred">
-                              <horstretch>0</horstretch>
-                              <verstretch>0</verstretch>
-                             </sizepolicy>
-                            </property>
-                            <property name="minimumSize">
-                             <size>
-                              <width>60</width>
-                              <height>40</height>
-                             </size>
-                            </property>
-                            <property name="maximumSize">
-                             <size>
-                              <width>16777215</width>
-                              <height>40</height>
-                             </size>
-                            </property>
-                            <property name="baseSize">
-                             <size>
-                              <width>0</width>
-                              <height>0</height>
-                             </size>
-                            </property>
-                            <property name="focusPolicy">
-                             <enum>Qt::ClickFocus</enum>
-                            </property>
-                            <property name="text">
-                             <string>ESTOP</string>
-                            </property>
-                            <property name="iconSize">
-                             <size>
-                              <width>0</width>
-                              <height>0</height>
-                             </size>
-                            </property>
-                            <property name="checkable">
-                             <bool>true</bool>
-                            </property>
-                            <property name="checked">
-                             <bool>false</bool>
-                            </property>
-                            <property name="indicator_option" stdset="0">
-                             <bool>false</bool>
-                            </property>
-                            <property name="indicator_HAL_pin_option" stdset="0">
-                             <bool>false</bool>
-                            </property>
-                            <property name="indicator_status_option" stdset="0">
-                             <bool>false</bool>
-                            </property>
-                            <property name="checked_state_text_option" stdset="0">
-                             <bool>false</bool>
-                            </property>
-                            <property name="on_color" stdset="0">
-                             <color>
-                              <red>255</red>
-                              <green>0</green>
-                              <blue>0</blue>
-                             </color>
-                            </property>
-                            <property name="off_color" stdset="0">
-                             <color>
-                              <red>0</red>
-                              <green>0</green>
-                              <blue>0</blue>
-                             </color>
-                            </property>
-                            <property name="indicator_size" stdset="0">
-                             <double>0.200000000000000</double>
-                            </property>
-                            <property name="true_state_string" stdset="0">
-                             <string/>
-                            </property>
-                            <property name="false_state_string" stdset="0">
-                             <string/>
-                            </property>
-                            <property name="is_estopped_status" stdset="0">
-                             <bool>true</bool>
-                            </property>
-                            <property name="estop_action" stdset="0">
-                             <bool>true</bool>
-                            </property>
-                            <property name="template_label_option" stdset="0">
-                             <bool>false</bool>
-                            </property>
-                            <property name="joint_number" stdset="0">
-                             <number>0</number>
-                            </property>
-                            <property name="incr_imperial_number" stdset="0">
-                             <double>0.010000000000000</double>
-                            </property>
-                            <property name="incr_mm_number" stdset="0">
-                             <double>0.025000000000000</double>
-                            </property>
-                            <property name="incr_angular_number" stdset="0">
-                             <double>-1.000000000000000</double>
-                            </property>
-                            <property name="toggle_float_option" stdset="0">
-                             <bool>false</bool>
-                            </property>
-                            <property name="float_num" stdset="0">
-                             <double>100.000000000000000</double>
-                            </property>
-                            <property name="float_alt_num" stdset="0">
-                             <double>50.000000000000000</double>
-                            </property>
-                            <property name="view_type_string" stdset="0">
-                             <string notr="true">p</string>
-                            </property>
-                            <property name="command_text_string" stdset="0">
-                             <string/>
-                            </property>
-                            <property name="ini_mdi_number" stdset="0">
-                             <number>0</number>
-                            </property>
-                            <property name="textTemplate" stdset="0">
-                             <string notr="true"/>
-                            </property>
-                            <property name="alt_textTemplate" stdset="0">
-                             <string notr="true">%1.2f mm</string>
-                            </property>
-                           </widget>
-                          </item>
-                          <item>
-                           <widget class="QPushButton" name="power">
-                            <property name="sizePolicy">
-                             <sizepolicy hsizetype="Expanding" vsizetype="Preferred">
-                              <horstretch>0</horstretch>
-                              <verstretch>0</verstretch>
-                             </sizepolicy>
-                            </property>
-                            <property name="minimumSize">
-                             <size>
-                              <width>60</width>
-                              <height>40</height>
-                             </size>
-                            </property>
-                            <property name="maximumSize">
-                             <size>
-                              <width>16777215</width>
-                              <height>40</height>
-                             </size>
-                            </property>
-                            <property name="baseSize">
-                             <size>
-                              <width>0</width>
-                              <height>0</height>
-                             </size>
-                            </property>
-                            <property name="focusPolicy">
-                             <enum>Qt::ClickFocus</enum>
-                            </property>
-                            <property name="toolTip">
-                             <string/>
-                            </property>
-                            <property name="text">
-                             <string>POWER</string>
-                            </property>
-                            <property name="iconSize">
-                             <size>
-                              <width>0</width>
-                              <height>0</height>
-                             </size>
-                            </property>
-                            <property name="checkable">
-                             <bool>true</bool>
-                            </property>
-                           </widget>
-                          </item>
-                         </layout>
-                        </widget>
-                       </item>
-                       <item>
-                        <widget class="QFrame" name="machine_buttons">
-                         <property name="sizePolicy">
-                          <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
-                           <horstretch>0</horstretch>
-                           <verstretch>0</verstretch>
-                          </sizepolicy>
-                         </property>
-                         <property name="maximumSize">
-                          <size>
-                           <width>16777215</width>
-                           <height>178</height>
-                          </size>
-                         </property>
-                         <property name="frameShape">
-                          <enum>QFrame::NoFrame</enum>
-                         </property>
-                         <property name="frameShadow">
-                          <enum>QFrame::Plain</enum>
-                         </property>
-                         <layout class="QVBoxLayout" name="verticalLayout_17">
-                          <property name="spacing">
-                           <number>6</number>
-                          </property>
-                          <property name="leftMargin">
-                           <number>4</number>
-                          </property>
-                          <property name="topMargin">
-                           <number>0</number>
-                          </property>
-                          <property name="rightMargin">
-                           <number>4</number>
-                          </property>
-                          <property name="bottomMargin">
-                           <number>0</number>
-                          </property>
-                          <item>
-                           <widget class="QPushButton" name="run">
-                            <property name="enabled">
-                             <bool>false</bool>
-                            </property>
-                            <property name="sizePolicy">
-                             <sizepolicy hsizetype="Expanding" vsizetype="Preferred">
-                              <horstretch>0</horstretch>
-                              <verstretch>0</verstretch>
-                             </sizepolicy>
-                            </property>
-                            <property name="minimumSize">
-                             <size>
-                              <width>60</width>
-                              <height>40</height>
-                             </size>
-                            </property>
-                            <property name="maximumSize">
-                             <size>
-                              <width>16777215</width>
-                              <height>40</height>
-                             </size>
-                            </property>
-                            <property name="focusPolicy">
-                             <enum>Qt::ClickFocus</enum>
-                            </property>
-                            <property name="text">
-                             <string>CYCLE START</string>
-                            </property>
-                           </widget>
-                          </item>
-                          <item>
-                           <widget class="ActionButton" name="pause_resume">
-                            <property name="enabled">
-                             <bool>false</bool>
-                            </property>
-                            <property name="sizePolicy">
-                             <sizepolicy hsizetype="Expanding" vsizetype="Preferred">
-                              <horstretch>0</horstretch>
-                              <verstretch>0</verstretch>
-                             </sizepolicy>
-                            </property>
-                            <property name="minimumSize">
-                             <size>
-                              <width>60</width>
-                              <height>40</height>
-                             </size>
-                            </property>
-                            <property name="maximumSize">
-                             <size>
-                              <width>16777215</width>
-                              <height>40</height>
-                             </size>
-                            </property>
-                            <property name="focusPolicy">
-                             <enum>Qt::ClickFocus</enum>
-                            </property>
-                            <property name="text">
-                             <string>CYCLE PAUSE</string>
-                            </property>
-                            <property name="indicator_option" stdset="0">
-                             <bool>false</bool>
-                            </property>
-                            <property name="indicator_HAL_pin_option" stdset="0">
-                             <bool>false</bool>
-                            </property>
-                            <property name="indicator_status_option" stdset="0">
-                             <bool>false</bool>
-                            </property>
-                            <property name="checked_state_text_option" stdset="0">
-                             <bool>false</bool>
-                            </property>
-                            <property name="python_command_option" stdset="0">
-                             <bool>false</bool>
-                            </property>
-                            <property name="on_color" stdset="0">
-                             <color>
-                              <red>255</red>
-                              <green>0</green>
-                              <blue>0</blue>
-                             </color>
-                            </property>
-                            <property name="shape_option" stdset="0">
-                             <number>0</number>
-                            </property>
-                            <property name="off_color" stdset="0">
-                             <color>
-                              <red>0</red>
-                              <green>0</green>
-                              <blue>0</blue>
-                             </color>
-                            </property>
-                            <property name="indicator_size" stdset="0">
-                             <double>0.300000000000000</double>
-                            </property>
-                            <property name="circle_diameter" stdset="0">
-                             <number>10</number>
-                            </property>
-                            <property name="right_edge_offset" stdset="0">
-                             <number>0</number>
-                            </property>
-                            <property name="top_edge_offset" stdset="0">
-                             <number>0</number>
-                            </property>
-                            <property name="corner_radius" stdset="0">
-                             <double>5.000000000000000</double>
-                            </property>
-                            <property name="height_fraction" stdset="0">
-                             <double>0.300000000000000</double>
-                            </property>
-                            <property name="width_fraction" stdset="0">
-                             <double>0.900000000000000</double>
-                            </property>
-                            <property name="true_state_string" stdset="0">
-                             <string notr="true">True</string>
-                            </property>
-                            <property name="false_state_string" stdset="0">
-                             <string notr="true">False</string>
-                            </property>
-                            <property name="true_python_cmd_string" stdset="0">
-                             <string notr="true">print&quot;true command&quot;</string>
-                            </property>
-                            <property name="false_python_cmd_string" stdset="0">
-                             <string notr="true">print&quot;false command&quot;</string>
-                            </property>
-                            <property name="invert_the_status" stdset="0">
-                             <bool>false</bool>
-                            </property>
-                            <property name="is_paused_status" stdset="0">
-                             <bool>false</bool>
-                            </property>
-                            <property name="is_estopped_status" stdset="0">
-                             <bool>false</bool>
-                            </property>
-                            <property name="is_on_status" stdset="0">
-                             <bool>false</bool>
-                            </property>
-                            <property name="is_idle_status" stdset="0">
-                             <bool>false</bool>
-                            </property>
-                            <property name="is_homed_status" stdset="0">
-                             <bool>false</bool>
-                            </property>
-                            <property name="is_flood_status" stdset="0">
-                             <bool>false</bool>
-                            </property>
-                            <property name="is_mist_status" stdset="0">
-                             <bool>false</bool>
-                            </property>
-                            <property name="is_block_delete_status" stdset="0">
-                             <bool>false</bool>
-                            </property>
-                            <property name="is_optional_stop_status" stdset="0">
-                             <bool>false</bool>
-                            </property>
-                            <property name="is_joint_homed_status" stdset="0">
-                             <bool>false</bool>
-                            </property>
-                            <property name="is_limits_overridden_status" stdset="0">
-                             <bool>false</bool>
-                            </property>
-                            <property name="is_manual_status" stdset="0">
-                             <bool>false</bool>
-                            </property>
-                            <property name="is_mdi_status" stdset="0">
-                             <bool>false</bool>
-                            </property>
-                            <property name="is_auto_status" stdset="0">
-                             <bool>false</bool>
-                            </property>
-                            <property name="is_spindle_stopped_status" stdset="0">
-                             <bool>false</bool>
-                            </property>
-                            <property name="is_spindle_fwd_status" stdset="0">
-                             <bool>false</bool>
-                            </property>
-                            <property name="is_spindle_rev_status" stdset="0">
-                             <bool>false</bool>
-                            </property>
-                            <property name="joint_number_status" stdset="0">
-                             <number>0</number>
-                            </property>
-                            <property name="run_action" stdset="0">
-                             <bool>false</bool>
-                            </property>
-                            <property name="pause_action" stdset="0">
-                             <bool>true</bool>
-                            </property>
-                            <property name="template_label_option" stdset="0">
-                             <bool>false</bool>
-                            </property>
-                            <property name="joint_number" stdset="0">
-                             <number>0</number>
-                            </property>
-                            <property name="incr_imperial_number" stdset="0">
-                             <double>0.010000000000000</double>
-                            </property>
-                            <property name="incr_mm_number" stdset="0">
-                             <double>0.025000000000000</double>
-                            </property>
-                            <property name="incr_angular_number" stdset="0">
-                             <double>-1.000000000000000</double>
-                            </property>
-                            <property name="toggle_float_option" stdset="0">
-                             <bool>false</bool>
-                            </property>
-                            <property name="float_num" stdset="0">
-                             <double>0.300000000000000</double>
-                            </property>
-                            <property name="float_alt_num" stdset="0">
-                             <double>50.000000000000000</double>
-                            </property>
-                            <property name="view_type_string" stdset="0">
-                             <string notr="true">P</string>
-                            </property>
-                            <property name="command_text_string" stdset="0">
-                             <string/>
-                            </property>
-                            <property name="ini_mdi_number" stdset="0">
-                             <number>0</number>
-                            </property>
-                            <property name="textTemplate" stdset="0">
-                             <string/>
-                            </property>
-                            <property name="alt_textTemplate" stdset="0">
-                             <string notr="true">%1.2f mm</string>
-                            </property>
-                           </widget>
-                          </item>
-                          <item>
-                           <widget class="QPushButton" name="abort">
-                            <property name="enabled">
-                             <bool>false</bool>
-                            </property>
-                            <property name="sizePolicy">
-                             <sizepolicy hsizetype="Expanding" vsizetype="Preferred">
-                              <horstretch>0</horstretch>
-                              <verstretch>0</verstretch>
-                             </sizepolicy>
-                            </property>
-                            <property name="minimumSize">
-                             <size>
-                              <width>60</width>
-                              <height>40</height>
-                             </size>
-                            </property>
-                            <property name="maximumSize">
-                             <size>
-                              <width>16777215</width>
-                              <height>40</height>
-                             </size>
-                            </property>
-                            <property name="focusPolicy">
-                             <enum>Qt::ClickFocus</enum>
-                            </property>
-                            <property name="toolTip">
-                             <string/>
-                            </property>
-                            <property name="text">
-                             <string>CYCLE STOP</string>
-                            </property>
-                           </widget>
-                          </item>
-                         </layout>
-                        </widget>
-                       </item>
-                       <item>
-                        <widget class="QFrame" name="machine_sliders">
-                         <property name="sizePolicy">
-                          <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
-                           <horstretch>0</horstretch>
-                           <verstretch>0</verstretch>
-                          </sizepolicy>
-                         </property>
+                       <item row="0" column="1">
+                        <widget class="QLabel" name="labelCutFeedRate">
                          <property name="minimumSize">
                           <size>
                            <width>0</width>
@@ -3699,381 +3974,98 @@ EDGE</string>
                            <height>16777215</height>
                           </size>
                          </property>
-                         <property name="frameShadow">
-                          <enum>QFrame::Plain</enum>
+                         <property name="font">
+                          <font>
+                           <weight>50</weight>
+                           <bold>false</bold>
+                          </font>
                          </property>
-                         <layout class="QHBoxLayout" name="horizontalLayout_4">
-                          <property name="spacing">
-                           <number>2</number>
-                          </property>
-                          <property name="leftMargin">
-                           <number>2</number>
-                          </property>
-                          <property name="topMargin">
-                           <number>0</number>
-                          </property>
-                          <property name="rightMargin">
-                           <number>2</number>
-                          </property>
-                          <property name="bottomMargin">
-                           <number>0</number>
-                          </property>
-                          <item>
-                           <widget class="QFrame" name="frame_4">
-                            <property name="sizePolicy">
-                             <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
-                              <horstretch>0</horstretch>
-                              <verstretch>0</verstretch>
-                             </sizepolicy>
-                            </property>
-                            <property name="frameShape">
-                             <enum>QFrame::NoFrame</enum>
-                            </property>
-                            <property name="frameShadow">
-                             <enum>QFrame::Plain</enum>
-                            </property>
-                            <layout class="QVBoxLayout" name="verticalLayout_9">
-                             <property name="spacing">
-                              <number>4</number>
-                             </property>
-                             <property name="leftMargin">
-                              <number>0</number>
-                             </property>
-                             <property name="topMargin">
-                              <number>0</number>
-                             </property>
-                             <property name="rightMargin">
-                              <number>0</number>
-                             </property>
-                             <property name="bottomMargin">
-                              <number>0</number>
-                             </property>
-                             <item>
-                              <widget class="QPushButton" name="feed_label">
-                               <property name="sizePolicy">
-                                <sizepolicy hsizetype="Minimum" vsizetype="Minimum">
-                                 <horstretch>0</horstretch>
-                                 <verstretch>0</verstretch>
-                                </sizepolicy>
-                               </property>
-                               <property name="maximumSize">
-                                <size>
-                                 <width>41</width>
-                                 <height>16777215</height>
-                                </size>
-                               </property>
-                               <property name="focusPolicy">
-                                <enum>Qt::ClickFocus</enum>
-                               </property>
-                               <property name="text">
-                                <string>FEED</string>
-                               </property>
-                              </widget>
-                             </item>
-                             <item>
-                              <widget class="StatusSlider" name="feed_slider">
-                               <property name="sizePolicy">
-                                <sizepolicy hsizetype="Preferred" vsizetype="Expanding">
-                                 <horstretch>0</horstretch>
-                                 <verstretch>0</verstretch>
-                                </sizepolicy>
-                               </property>
-                               <property name="minimumSize">
-                                <size>
-                                 <width>0</width>
-                                 <height>80</height>
-                                </size>
-                               </property>
-                               <property name="maximumSize">
-                                <size>
-                                 <width>16777215</width>
-                                 <height>16777215</height>
-                                </size>
-                               </property>
-                               <property name="focusPolicy">
-                                <enum>Qt::ClickFocus</enum>
-                               </property>
-                               <property name="maximum">
-                                <number>100</number>
-                               </property>
-                               <property name="tickPosition">
-                                <enum>QSlider::NoTicks</enum>
-                               </property>
-                               <property name="feed_rate" stdset="0">
-                                <bool>true</bool>
-                               </property>
-                              </widget>
-                             </item>
-                            </layout>
-                           </widget>
-                          </item>
-                          <item>
-                           <widget class="QFrame" name="frame_5">
-                            <property name="sizePolicy">
-                             <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
-                              <horstretch>0</horstretch>
-                              <verstretch>0</verstretch>
-                             </sizepolicy>
-                            </property>
-                            <property name="frameShape">
-                             <enum>QFrame::NoFrame</enum>
-                            </property>
-                            <property name="frameShadow">
-                             <enum>QFrame::Plain</enum>
-                            </property>
-                            <layout class="QVBoxLayout" name="verticalLayout_10">
-                             <property name="spacing">
-                              <number>4</number>
-                             </property>
-                             <property name="leftMargin">
-                              <number>0</number>
-                             </property>
-                             <property name="topMargin">
-                              <number>0</number>
-                             </property>
-                             <property name="rightMargin">
-                              <number>0</number>
-                             </property>
-                             <property name="bottomMargin">
-                              <number>0</number>
-                             </property>
-                             <item>
-                              <widget class="QPushButton" name="rapid_label">
-                               <property name="maximumSize">
-                                <size>
-                                 <width>41</width>
-                                 <height>16777215</height>
-                                </size>
-                               </property>
-                               <property name="focusPolicy">
-                                <enum>Qt::ClickFocus</enum>
-                               </property>
-                               <property name="text">
-                                <string>RAPID</string>
-                               </property>
-                              </widget>
-                             </item>
-                             <item>
-                              <widget class="StatusSlider" name="rapid_slider">
-                               <property name="sizePolicy">
-                                <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
-                                 <horstretch>0</horstretch>
-                                 <verstretch>0</verstretch>
-                                </sizepolicy>
-                               </property>
-                               <property name="minimumSize">
-                                <size>
-                                 <width>0</width>
-                                 <height>0</height>
-                                </size>
-                               </property>
-                               <property name="focusPolicy">
-                                <enum>Qt::ClickFocus</enum>
-                               </property>
-                               <property name="maximum">
-                                <number>100</number>
-                               </property>
-                              </widget>
-                             </item>
-                            </layout>
-                           </widget>
-                          </item>
-                          <item>
-                           <widget class="QFrame" name="frame_6">
-                            <property name="sizePolicy">
-                             <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
-                              <horstretch>0</horstretch>
-                              <verstretch>0</verstretch>
-                             </sizepolicy>
-                            </property>
-                            <property name="frameShape">
-                             <enum>QFrame::NoFrame</enum>
-                            </property>
-                            <property name="frameShadow">
-                             <enum>QFrame::Plain</enum>
-                            </property>
-                            <layout class="QVBoxLayout" name="verticalLayout_11">
-                             <property name="spacing">
-                              <number>4</number>
-                             </property>
-                             <property name="leftMargin">
-                              <number>0</number>
-                             </property>
-                             <property name="topMargin">
-                              <number>0</number>
-                             </property>
-                             <property name="rightMargin">
-                              <number>0</number>
-                             </property>
-                             <property name="bottomMargin">
-                              <number>0</number>
-                             </property>
-                             <item>
-                              <widget class="QPushButton" name="jogs_label">
-                               <property name="maximumSize">
-                                <size>
-                                 <width>41</width>
-                                 <height>16777215</height>
-                                </size>
-                               </property>
-                               <property name="focusPolicy">
-                                <enum>Qt::ClickFocus</enum>
-                               </property>
-                               <property name="text">
-                                <string>JOG</string>
-                               </property>
-                              </widget>
-                             </item>
-                             <item>
-                              <widget class="StatusSlider" name="jog_slider">
-                               <property name="sizePolicy">
-                                <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
-                                 <horstretch>0</horstretch>
-                                 <verstretch>0</verstretch>
-                                </sizepolicy>
-                               </property>
-                               <property name="minimumSize">
-                                <size>
-                                 <width>0</width>
-                                 <height>0</height>
-                                </size>
-                               </property>
-                               <property name="focusPolicy">
-                                <enum>Qt::ClickFocus</enum>
-                               </property>
-                               <property name="maximum">
-                                <number>100</number>
-                               </property>
-                               <property name="jograte_rate" stdset="0">
-                                <bool>true</bool>
-                               </property>
-                              </widget>
-                             </item>
-                            </layout>
-                           </widget>
-                          </item>
-                         </layout>
+                         <property name="text">
+                          <string>200.0</string>
+                         </property>
+                         <property name="alignment">
+                          <set>Qt::AlignBottom|Qt::AlignHCenter</set>
+                         </property>
+                         <property name="wordWrap">
+                          <bool>false</bool>
+                         </property>
+                         <property name="indent">
+                          <number>0</number>
+                         </property>
                         </widget>
                        </item>
-                       <item>
-                        <widget class="QFrame" name="frame_46">
+                       <item row="1" column="0">
+                        <widget class="QLabel" name="velocity_label">
+                         <property name="sizePolicy">
+                          <sizepolicy hsizetype="Expanding" vsizetype="Preferred">
+                           <horstretch>0</horstretch>
+                           <verstretch>0</verstretch>
+                          </sizepolicy>
+                         </property>
+                         <property name="minimumSize">
+                          <size>
+                           <width>120</width>
+                           <height>0</height>
+                          </size>
+                         </property>
                          <property name="maximumSize">
                           <size>
                            <width>16777215</width>
                            <height>16777215</height>
                           </size>
                          </property>
-                         <property name="frameShape">
-                          <enum>QFrame::NoFrame</enum>
+                         <property name="text">
+                          <string>Actual Feed IPM: </string>
                          </property>
-                         <property name="frameShadow">
-                          <enum>QFrame::Plain</enum>
+                         <property name="alignment">
+                          <set>Qt::AlignBottom|Qt::AlignRight|Qt::AlignTrailing</set>
                          </property>
-                         <property name="lineWidth">
+                         <property name="wordWrap">
+                          <bool>false</bool>
+                         </property>
+                         <property name="indent">
                           <number>0</number>
                          </property>
-                         <layout class="QFormLayout" name="formLayout">
-                          <property name="horizontalSpacing">
-                           <number>2</number>
-                          </property>
-                          <property name="verticalSpacing">
-                           <number>2</number>
-                          </property>
-                          <property name="leftMargin">
-                           <number>6</number>
-                          </property>
-                          <property name="topMargin">
-                           <number>6</number>
-                          </property>
-                          <property name="rightMargin">
-                           <number>6</number>
-                          </property>
-                          <property name="bottomMargin">
-                           <number>6</number>
-                          </property>
-                          <item row="0" column="0">
-                           <widget class="QLabel" name="labelCutFeedRate">
-                            <property name="text">
-                             <string>TextLabel</string>
-                            </property>
-                           </widget>
-                          </item>
-                          <item row="2" column="0">
-                           <widget class="QLabel" name="velocity_label">
-                            <property name="minimumSize">
-                             <size>
-                              <width>0</width>
-                              <height>0</height>
-                             </size>
-                            </property>
-                            <property name="maximumSize">
-                             <size>
-                              <width>16777215</width>
-                              <height>16777215</height>
-                             </size>
-                            </property>
-                            <property name="text">
-                             <string>Velocity</string>
-                            </property>
-                            <property name="alignment">
-                             <set>Qt::AlignBottom|Qt::AlignLeading|Qt::AlignLeft</set>
-                            </property>
-                            <property name="wordWrap">
-                             <bool>false</bool>
-                            </property>
-                            <property name="indent">
-                             <number>0</number>
-                            </property>
-                           </widget>
-                          </item>
-                          <item row="2" column="1">
-                           <widget class="StatusLabel" name="velocity_show">
-                            <property name="minimumSize">
-                             <size>
-                              <width>0</width>
-                              <height>0</height>
-                             </size>
-                            </property>
-                            <property name="maximumSize">
-                             <size>
-                              <width>16777215</width>
-                              <height>16777215</height>
-                             </size>
-                            </property>
-                            <property name="font">
-                             <font>
-                              <weight>50</weight>
-                              <bold>false</bold>
-                             </font>
-                            </property>
-                            <property name="text">
-                             <string>200.0</string>
-                            </property>
-                            <property name="alignment">
-                             <set>Qt::AlignBottom|Qt::AlignLeading|Qt::AlignLeft</set>
-                            </property>
-                            <property name="indent">
-                             <number>0</number>
-                            </property>
-                            <property name="textTemplate" stdset="0">
-                             <string notr="true" comment="s">%0.1f</string>
-                            </property>
-                            <property name="alt_textTemplate" stdset="0">
-                             <string notr="true">%0.0f</string>
-                            </property>
-                            <property name="current_feedrate_status" stdset="0">
-                             <bool>true</bool>
-                            </property>
-                           </widget>
-                          </item>
-                          <item row="1" column="0">
-                           <widget class="QLabel" name="labelActualFeed">
-                            <property name="text">
-                             <string>TextLabel</string>
-                            </property>
-                           </widget>
-                          </item>
-                         </layout>
+                        </widget>
+                       </item>
+                       <item row="1" column="1">
+                        <widget class="StatusLabel" name="velocity_show">
+                         <property name="minimumSize">
+                          <size>
+                           <width>0</width>
+                           <height>0</height>
+                          </size>
+                         </property>
+                         <property name="maximumSize">
+                          <size>
+                           <width>16777215</width>
+                           <height>16777215</height>
+                          </size>
+                         </property>
+                         <property name="font">
+                          <font>
+                           <weight>50</weight>
+                           <bold>false</bold>
+                          </font>
+                         </property>
+                         <property name="text">
+                          <string>200.0</string>
+                         </property>
+                         <property name="alignment">
+                          <set>Qt::AlignBottom|Qt::AlignHCenter</set>
+                         </property>
+                         <property name="indent">
+                          <number>0</number>
+                         </property>
+                         <property name="textTemplate" stdset="0">
+                          <string notr="true" comment="s">%0.1f</string>
+                         </property>
+                         <property name="alt_textTemplate" stdset="0">
+                          <string notr="true">%0.0f</string>
+                         </property>
+                         <property name="current_feedrate_status" stdset="0">
+                          <bool>true</bool>
+                         </property>
                         </widget>
                        </item>
                       </layout>
@@ -4635,6 +4627,28 @@ EDGE</string>
                        <property name="spacing">
                         <number>2</number>
                        </property>
+                       <item row="3" column="2" colspan="2">
+                        <widget class="QLabel" name="labelVoltsError">
+                         <property name="minimumSize">
+                          <size>
+                           <width>0</width>
+                           <height>30</height>
+                          </size>
+                         </property>
+                         <property name="maximumSize">
+                          <size>
+                           <width>16777215</width>
+                           <height>30</height>
+                          </size>
+                         </property>
+                         <property name="text">
+                          <string>VOLTS OK</string>
+                         </property>
+                         <property name="alignment">
+                          <set>Qt::AlignCenter</set>
+                         </property>
+                        </widget>
+                       </item>
                        <item row="1" column="2" rowspan="2" colspan="2">
                         <widget class="QFrame" name="frame_24">
                          <property name="minimumSize">
@@ -5019,7 +5033,7 @@ EDGE</string>
                         </widget>
                        </item>
                        <item row="6" column="2" colspan="2">
-                        <layout class="QGridLayout" name="volt_layout">
+                        <layout class="QGridLayout" name="volt_layout" columnstretch="0,0">
                          <property name="leftMargin">
                           <number>2</number>
                          </property>
@@ -5032,95 +5046,78 @@ EDGE</string>
                          <property name="bottomMargin">
                           <number>2</number>
                          </property>
+                         <property name="horizontalSpacing">
+                          <number>6</number>
+                         </property>
+                         <property name="verticalSpacing">
+                          <number>2</number>
+                         </property>
                          <item row="1" column="0">
-                          <widget class="QLabel" name="label_63">
+                          <widget class="QLabel" name="label_82">
                            <property name="text">
-                            <string>Auto.V - Target:</string>
+                            <string>Auto Sample V:</string>
                            </property>
-                          </widget>
-                         </item>
-                         <item row="0" column="0">
-                          <widget class="QLabel" name="labelCutVolts">
-                           <property name="text">
-                            <string>TextLabel</string>
-                           </property>
-                          </widget>
-                         </item>
-                         <item row="1" column="1">
-                          <widget class="HALLabel" name="thc_error_label">
-                           <property name="float_pin_type" stdset="0">
-                            <bool>true</bool>
-                           </property>
-                           <property name="textTemplate" stdset="0">
-                            <string>%0.2f V</string>
+                           <property name="alignment">
+                            <set>Qt::AlignBottom|Qt::AlignRight|Qt::AlignTrailing</set>
                            </property>
                           </widget>
                          </item>
                          <item row="2" column="0">
                           <widget class="QLabel" name="label_66">
                            <property name="text">
-                            <string>Auto.V - SetV:</string>
+                            <string>Auto Sample - Material Set V:</string>
+                           </property>
+                           <property name="alignment">
+                            <set>Qt::AlignBottom|Qt::AlignRight|Qt::AlignTrailing</set>
+                           </property>
+                          </widget>
+                         </item>
+                         <item row="0" column="1">
+                          <widget class="HALLabel" name="cut_volts_label">
+                           <property name="alignment">
+                            <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
+                           </property>
+                           <property name="float_pin_type" stdset="0">
+                            <bool>true</bool>
+                           </property>
+                           <property name="textTemplate" stdset="0">
+                            <string>%0.2f V</string>
+                           </property>
+                          </widget>
+                         </item>
+                         <item row="0" column="0">
+                          <widget class="QLabel" name="label_83">
+                           <property name="text">
+                            <string>Material Set V:</string>
+                           </property>
+                           <property name="alignment">
+                            <set>Qt::AlignBottom|Qt::AlignRight|Qt::AlignTrailing</set>
+                           </property>
+                          </widget>
+                         </item>
+                         <item row="1" column="1">
+                          <widget class="HALLabel" name="target_volts_label">
+                           <property name="alignment">
+                            <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
+                           </property>
+                           <property name="float_pin_type" stdset="0">
+                            <bool>true</bool>
+                           </property>
+                           <property name="textTemplate" stdset="0">
+                            <string>%0.2f V</string>
                            </property>
                           </widget>
                          </item>
                          <item row="2" column="1">
                           <widget class="HALLabel" name="target_material_label">
+                           <property name="alignment">
+                            <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
+                           </property>
                            <property name="float_pin_type" stdset="0">
                             <bool>true</bool>
                            </property>
                            <property name="textTemplate" stdset="0">
-                            <string>%0.2f V</string>
-                           </property>
-                          </widget>
-                         </item>
-                         <item row="1" column="2">
-                          <widget class="QLabel" name="label_82">
-                           <property name="text">
-                            <string>Auto.V:</string>
-                           </property>
-                          </widget>
-                         </item>
-                         <item row="2" column="3">
-                          <widget class="HALLabel" name="cut_volts_label">
-                           <property name="float_pin_type" stdset="0">
-                            <bool>true</bool>
-                           </property>
-                           <property name="textTemplate" stdset="0">
-                            <string>%0.2f V</string>
-                           </property>
-                          </widget>
-                         </item>
-                         <item row="1" column="3">
-                          <widget class="HALLabel" name="target_volts_label">
-                           <property name="float_pin_type" stdset="0">
-                            <bool>true</bool>
-                           </property>
-                           <property name="textTemplate" stdset="0">
-                            <string>%0.2f V</string>
-                           </property>
-                          </widget>
-                         </item>
-                         <item row="0" column="3">
-                          <widget class="HALLabel" name="arc_voltage_label">
-                           <property name="float_pin_type" stdset="0">
-                            <bool>true</bool>
-                           </property>
-                           <property name="textTemplate" stdset="0">
-                            <string>%0.2f V</string>
-                           </property>
-                          </widget>
-                         </item>
-                         <item row="2" column="2">
-                          <widget class="QLabel" name="label_83">
-                           <property name="text">
-                            <string>Cut.V:</string>
-                           </property>
-                          </widget>
-                         </item>
-                         <item row="0" column="2">
-                          <widget class="QLabel" name="label_84">
-                           <property name="text">
-                            <string>Arc.V:</string>
+                            <string>%+0.2f V</string>
                            </property>
                           </widget>
                          </item>
@@ -13152,6 +13149,77 @@ HOME ALL</string>
                             </property>
                             <property name="layoutDirection">
                              <enum>Qt::RightToLeft</enum>
+                            </property>
+                           </widget>
+                          </item>
+                          <item row="11" column="0">
+                           <widget class="DoubleScale" name="volts_target_limit">
+                            <property name="sizePolicy">
+                             <sizepolicy hsizetype="MinimumExpanding" vsizetype="Fixed">
+                              <horstretch>0</horstretch>
+                              <verstretch>0</verstretch>
+                             </sizepolicy>
+                            </property>
+                            <property name="minimumSize">
+                             <size>
+                              <width>136</width>
+                              <height>0</height>
+                             </size>
+                            </property>
+                            <property name="maximumSize">
+                             <size>
+                              <width>176</width>
+                              <height>16777215</height>
+                             </size>
+                            </property>
+                            <property name="alignment">
+                             <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
+                            </property>
+                            <property name="buttonSymbols">
+                             <enum>QAbstractSpinBox::PlusMinus</enum>
+                            </property>
+                            <property name="accelerated">
+                             <bool>true</bool>
+                            </property>
+                            <property name="suffix">
+                             <string> %</string>
+                            </property>
+                            <property name="decimals">
+                             <number>1</number>
+                            </property>
+                            <property name="minimum">
+                             <double>0.000000000000000</double>
+                            </property>
+                            <property name="maximum">
+                             <double>100.000000000000000</double>
+                            </property>
+                            <property name="singleStep">
+                             <double>0.500000000000000</double>
+                            </property>
+                           </widget>
+                          </item>
+                          <item row="11" column="1">
+                           <widget class="QLabel" name="volts_target_limit_lbl">
+                            <property name="sizePolicy">
+                             <sizepolicy hsizetype="MinimumExpanding" vsizetype="Preferred">
+                              <horstretch>0</horstretch>
+                              <verstretch>0</verstretch>
+                             </sizepolicy>
+                            </property>
+                            <property name="minimumSize">
+                             <size>
+                              <width>110</width>
+                              <height>0</height>
+                             </size>
+                            </property>
+                            <property name="maximumSize">
+                             <size>
+                              <width>150</width>
+                              <height>16777215</height>
+                             </size>
+                            </property>
+                            <property name="text">
+                             <string>Target Error</string>
                             </property>
                            </widget>
                           </item>

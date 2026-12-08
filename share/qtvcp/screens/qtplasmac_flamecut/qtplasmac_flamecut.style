@@ -22,16 +22,21 @@
     background: backgnd;
     border-top-left-radius: 2px }
 
-/****** VELOCITY LABELS ************/
+/****** VELOCITY, FEED AND VOLTS READOUTS ************/
 #velocity_label {
     color: foregnd;
     background: backgnd }
 
-#velocity_show {
+#velocity_show, #labelCutFeedRate, #cut_volts_label, #target_volts_label,
+#target_material_label {
     color: foregnd;
     background: backgnd;
-    border-top-right-radius: 2px }
-
+    border-top-right-radius: 2px;
+    border: 1px solid frames;
+    border-radius: 4;
+    margin: 0 0 0 0;
+    font: 9pt }
+    
     /****** Material DRO ************/
 #material_thickness_dro, #cut_amps_dro, #material_type_dro,
 #material_cut_process_dro {
@@ -48,7 +53,7 @@
     font: 11pt }
 
 /****** Homed Light ************/
-#labelMachineHomed {
+#labelMachineHomed, #labelVoltsError {
     border: 2px solid frames;
     border-radius: 12;
     margin: 2 2 2 2;
@@ -75,13 +80,15 @@
 }
 
 /****** FRAME ************/
-#material_frame, #button_frame, #user_button_frame, #frame_57 {
+#material_frame, #button_frame, 
+#user_button_frame, #frame_57, #velocity_frame {
     border: 1px solid frames;
     background: backalt;
     border-radius: 4px }
 
 /****** LABEL ************/
-#material_settings, #op_button_label, #user_button_label {
+#material_settings, #op_button_label, 
+#user_button_label, #velocity_label_2 {
     color: backalt;
     background: frames;
     border-top-left-radius: 2px;

@@ -6,8 +6,12 @@ plus a few extra status readouts.  This handler *subclasses* the stock QtPlasmaC
 all stock behavior and future stock handler updates are inherited; only the differences live here.
 
 Added behavior
-  - labelMachineHomed, labelAtG54Zero, programStateLabel, labelCutVolts, labelCutFeedRate,
-    labelActualFeed, cut_amps_dro and material_thickness_dro readouts
+  - labelMachineHomed, labelAtG54Zero, programStateLabel, labelCutFeedRate (set feed; feed labels show IPM or mm/min),
+    cut_amps_dro and material_thickness_dro readouts
+  - optional volts_guard add-on (see the volts_guard folder): VOLTS OK / VOLTS ERROR label (labelVoltsError), the
+    Target Error percent setting on the Parameters tab (volts_target_limit, saved in the .prefs file) and a CSV log
+    of every auto volts sample (<config>/volts_guard_log.csv).  Without the add-on the label reads VOLTS GUARD OFF
+    and nothing else changes
   - btnLoadLatest: loads the newest .ngc file from a folder
   - user buttons: 7-10 follow the height of the operator column (as stock); 11-14 always show; 15-20 hide by
     available width (20 first, then 19 ... 16, then 15), not by window height
@@ -16,11 +20,12 @@ Added behavior
   - material 'Type' and 'Cut Process' text entries on the Parameters tab (material_type, material_cut_process_text), saved as
     TYPE= and CUT_PROCESS= in the material file, and shown on the Main tab (material_type_dro between the Thickness
     and Plasma Cut Amp readouts, material_cut_process_dro right of Plasma Cut Amp)
-  - user buttons start with FlameCut defaults, kept in their own [BUTTONS_FLAMECUT] prefs section so they never mix
+  - user buttons start with FlameCut defaults (inch values, or the metric set on a metric machine), kept in their own [BUTTONS_FLAMECUT] prefs section so they never mix
     with a stock QtPlasmaC screen sharing the same .prefs file (editable on the Settings tab as usual)
   - own style: stock qtplasmac.style + qtplasmac_flamecut.style, written to <config>/qtplasmac_flamecut.qss,
     with its own color settings ([COLOR_OPTIONS_FLAMECUT] in the .prefs file) edited on the Settings tab
-  - optionally frees plasmac.probe-start-height from the stock GUI net so your own HAL can drive it
+
+License: GPL-2.0-or-later, as LinuxCNC.  FlameCut edition by EW_CNC.
 
 Optional INI settings
   [FLAMECUT]
@@ -32,8 +37,9 @@ Use in the INI (the -c keeps the HAL component name 'qtplasmac' so stock HAL fil
 import os
 import sys
 import glob
+import csv
+import datetime
 from fractions import Fraction
-from subprocess import call as CALL
 
 # make the stock qtplasmac handler importable: sibling folder in the source tree / install,
 # then the usual system location
@@ -97,6 +103,13 @@ DEFAULT_USER_BUTTONS = {
     10: ('Offset Viewer', 'offsets-view'),
     11: ('Rapid to\\Touchoff Area', 'G53 G0 X10 Y10'),
 }
+# the same buttons for a metric machine (mm); only the buttons that contain lengths or feed rates differ
+METRIC_USER_BUTTON_CODES = {
+    1: 'G4 P1.5 \\ G53 G0 Z[{AXIS_Z MAX_LIMIT} - 6] \\ G53 G1 X1000 Y1000 F5000 \\ M65 P0',
+    3: 'framing usecurrentzheight F2500',
+    5: 'change-consumables X250 Y250 F5000',
+    11: 'G53 G0 X250 Y250',
+}
 
 
 class FlamecutPrefs:
@@ -109,8 +122,9 @@ class FlamecutPrefs:
         'Estop': '#ff0000', 'Disabled': '#b0b0b0', 'Preview': '#000000',
     }
 
-    def __init__(self, prefs):
+    def __init__(self, prefs, metric=False):
         self._prefs = prefs
+        self._metric = metric
 
     def getpref(self, opt, default=None, type=bool, section='DEFAULT'):
         if section == 'COLOR_OPTIONS':
@@ -121,6 +135,8 @@ class FlamecutPrefs:
             number, _, field = opt.partition(' ')
             if number.isdigit() and int(number) in DEFAULT_USER_BUTTONS and field in ('Name', 'Code'):
                 default = DEFAULT_USER_BUTTONS[int(number)][0 if field == 'Name' else 1]
+                if self._metric and field == 'Code':
+                    default = METRIC_USER_BUTTON_CODES.get(int(number), default)
         return self._prefs.getpref(opt, default, type, section)
 
     def putpref(self, opt, value, type=bool, section='DEFAULT'):
@@ -135,11 +151,12 @@ class FlamecutPrefs:
 
 
 class HandlerClass(StockHandlerClass):
-    # True: after the stock HAL nets are made, free plasmac.probe-start-height so your own HAL can drive it
-    RELEASE_PROBE_START_HEIGHT = True
     # machine-homed label styles
     HOMED_STYLE = 'QLabel { background-color: blue; color: white; }'
     NOT_HOMED_STYLE = 'QLabel { background-color: red; color: white; }'
+    # volts_guard error label: inactive looks disabled, active is red
+    VOLTS_OK_STYLE = 'QLabel { background-color: palette(window); color: palette(mid); }'
+    VOLTS_ERROR_STYLE = 'QLabel { background-color: red; color: white; }'
     # a thickness within this many inches of a fraction / steel gauge is shown as that fraction / gauge
     THICKNESS_TOLERANCE = 0.004
     # user buttons 11-15: a button is only kept if it can have at least this many pixels of width, plus the spacing
@@ -152,18 +169,33 @@ class HandlerClass(StockHandlerClass):
         super().initialized__()
         self.flamecut_setup()
 
+    def set_signal_connections(self):
+        # stock makes its label click connections here, from startup_timeout(), which is after initialized__()
+        super().set_signal_connections()
+        # the velocity label and readout should not open the material selector (material_label keeps that behavior)
+        for name in ('velocity_label', 'velocity_show'):
+            widget = self.w[name]
+            for child in widget.children():
+                if type(child).__name__ == 'Filter':
+                    widget.removeEventFilter(child)
+        # the label text is owned by stock: VEL: normally, VEL@60%: while the velocity is reduced; show it from the start
+        self.vel_reduct()
+
     def startup_timeout(self):
         super().startup_timeout()
         self.update_program_state_label()
         self.update_machine_labels()
-        self.update_cut_volts_label()
         self.update_cut_feed_rate_label()
-        self.update_actual_feed_label()
 
-    def link_hal_pins(self):
-        super().link_hal_pins()
-        if self.RELEASE_PROBE_START_HEIGHT:
-            CALL(['halcmd', 'unlinkp', 'plasmac.probe-start-height'])
+    # ---- volts_guard settings (Parameters tab, thc_config frame) ----------------------------------------------
+    # the widget HAL pins qtplasmac.<name>-f are connected to volts-guard.0 in volts_guard_postgui.hal
+    def save_plasma_parameters(self):
+        super().save_plasma_parameters()
+        self.PREFS.putpref('Volts Target Error', self.w.volts_target_limit.value(), float, 'PLASMA_PARAMETERS')
+
+    def load_plasma_parameters(self):
+        super().load_plasma_parameters()
+        self.w.volts_target_limit.setValue(self.PREFS.getpref('Volts Target Error', 10.0, float, 'PLASMA_PARAMETERS'))
 
     # ---- FlameCut style: separate from every other QtPlasmaC screen -------------------------------------------
     # stock set_color_styles() assigns self.styleSheetFile = <config>/qtplasmac.qss; keep this screen's output separate
@@ -182,7 +214,8 @@ class HandlerClass(StockHandlerClass):
 
     @PREFS.setter
     def PREFS(self, value):
-        self._flamecutPrefs = FlamecutPrefs(value) if value is not None else None
+        # stock sets self.units ('in' or the INI LINEAR_UNITS text) before it opens the prefs file
+        self._flamecutPrefs = FlamecutPrefs(value, getattr(self, 'units', 'in') != 'in') if value is not None else None
 
     def standard_stylesheet(self):
         stockStyle = os.path.join(os.path.dirname(os.path.abspath(stock.__file__)), 'qtplasmac.style')
@@ -260,6 +293,7 @@ class HandlerClass(StockHandlerClass):
 
     def change_material(self, matNum):
         super().change_material(matNum)
+        self._activeMaterial = matNum
         self.w.cut_amps_dro.setText(f'{self.materialDict[matNum][8]:g} A')
         self.w.material_thickness_dro.setText(self.thickness_text(float(self.materialDict[matNum][13])))
         self.show_material_texts(matNum)
@@ -320,28 +354,22 @@ class HandlerClass(StockHandlerClass):
 
     # ---- flamecut additions ----------------------------------------------------------------------------------
     def flamecut_setup(self):
-        # velocity readout should not open the material selector (material_label keeps that behavior)
-        for name in ('velocity_label', 'velocity_show'):
-            widget = self.w[name]
-            for child in widget.children():
-                if type(child).__name__ == 'Filter':
-                    widget.removeEventFilter(child)
         # re-evaluate which user buttons (11-20) fit whenever their frame changes width
         self._row2_min = self.w.button_row_2.minimumWidth()
         self._userButtonFilter = _ResizeFilter(self.w.user_button_frame, self.update_user_button_rows)
         self.w.user_button_frame.installEventFilter(self._userButtonFilter)
         QtCore.QTimer.singleShot(0, self.update_user_button_rows)
         self.w.btnLoadLatest.clicked.connect(self.load_latest_button_clicked)
-        self.w.cut_volts.valueChanged.connect(lambda *_: self.update_cut_volts_label())
+        # the feed labels are saved with IPM in the .ui; show the machine's units instead
+        if self.units != 'in':
+            self.w.cut_feed_label.setText(self.w.cut_feed_label.text().replace('IPM', 'mm/min'))
         self.w.cut_feed_rate.valueChanged.connect(lambda *_: self.update_cut_feed_rate_label())
         STATUS.connect('current-position', self.at_zero_position)
         STATUS.connect('periodic', lambda w: self.update_live_labels())
         STATUS.connect('all-homed', lambda w: self.set_homed_label(True))
         STATUS.connect('not-all-homed', lambda w, joints: self.set_homed_label(False))
         self.w.programStateLabel.setAutoFillBackground(True)
-        self.update_cut_volts_label()
         self.update_cut_feed_rate_label()
-        self.update_actual_feed_label()
 
     def set_label(self, label, text, style=None):
         # only touch a label when its text or style actually changed (these run many times a second)
@@ -356,7 +384,8 @@ class HandlerClass(StockHandlerClass):
 
     def update_live_labels(self):
         self.update_program_state_label()
-        self.update_actual_feed_label()
+        self.log_volts_sample()
+        self.update_volts_error_label()
 
     def set_homed_label(self, homed):
         if homed:
@@ -364,13 +393,77 @@ class HandlerClass(StockHandlerClass):
         else:
             self.set_label(self.w.labelMachineHomed, 'NOT HOMED', self.NOT_HOMED_STYLE)
 
+    # ---- volts_guard sample log: one line per auto volts sample, in <config folder>/volts_guard_log.csv ----------------
+    # volts_log_summary.py compares the samples with each material's set voltage
+    VOLTS_LOG_NAME = 'volts_guard_log.csv'
+    VOLTS_LOG_HEADER = ['date', 'time', 'material', 'name', 'thickness', 'amps', 'set_volts', 'auto_target',
+                        'diff_volts', 'diff_percent', 'result', 'program']
+
+    def volts_guard_loaded(self):
+        # the optional volts_guard component is looked for once; without it no HAL reads are made every 100 ms
+        if not hasattr(self, '_vgLoaded'):
+            try:
+                hal.get_value('volts-guard.0.sample-count')
+                self._vgLoaded = True
+            except Exception:
+                self._vgLoaded = False
+        return self._vgLoaded
+
+    def log_volts_sample(self):
+        if not self.volts_guard_loaded():
+            return
+        count = int(hal.get_value('volts-guard.0.sample-count'))
+        last = getattr(self, '_vgCount', None)
+        self._vgCount = count
+        if last is None or count == last:
+            return
+        try:
+            target = hal.get_value('volts-guard.0.sample-target')
+            setv = hal.get_value('volts-guard.0.sample-cut')
+            mat = getattr(self, '_activeMaterial', None)
+            data = self.materialDict.get(mat, None)
+            name = data[0] if data else ''
+            thickness = self.thickness_text(float(data[13])) if data else ''
+            amps = f'{data[8]:g}' if data else ''
+            diff = target - setv
+            pct = diff * 100.0 / setv if setv else 0.0
+            limit = self.w.volts_target_limit.value()
+            result = 'STOP' if limit > 0 and abs(pct) > limit else 'OK'
+            try:
+                program = os.path.basename(STATUS.stat.file or '')
+            except Exception:
+                program = ''
+            now = datetime.datetime.now()
+            row = [now.strftime('%Y-%m-%d'), now.strftime('%H:%M:%S'), mat if mat is not None else '', name, thickness,
+                   amps, f'{setv:.1f}', f'{target:.1f}', f'{diff:+.1f}', f'{pct:+.1f}', result, program]
+            path = os.path.join(self.PATHS.CONFIGPATH, self.VOLTS_LOG_NAME)
+            new = not os.path.isfile(path)
+            with open(path, 'a', newline='') as logFile:
+                writer = csv.writer(logFile)
+                if new:
+                    writer.writerow(self.VOLTS_LOG_HEADER)
+                writer.writerow(row)
+        except Exception as e:
+            if not getattr(self, '_vgLogError', False):  # report once
+                self._vgLogError = True
+                print('volts_guard log failed:', e)
+
+    def update_volts_error_label(self):
+        # volts_guard.0.error is true from the stop until the operator resumes
+        if not self.volts_guard_loaded():
+            self.set_label(self.w.labelVoltsError, 'VOLTS GUARD OFF', self.VOLTS_OK_STYLE)
+        elif hal.get_value('volts-guard.0.error'):
+            self.set_label(self.w.labelVoltsError, 'VOLTS ERROR', self.VOLTS_ERROR_STYLE)
+        else:
+            self.set_label(self.w.labelVoltsError, 'VOLTS OK', self.VOLTS_OK_STYLE)
+
     def update_machine_labels(self):
         self.set_homed_label(STATUS.is_all_homed())
 
     def at_zero_position(self, *args):
         try:
             machine_pos, relative_pos, dtg = STATUS.get_position()
-            tolerance = 0.05  # machine units (mm or inches)
+            tolerance = 0.05 if self.units == 'in' else 1.0  # about 1 mm either way
             g54_active = STATUS.stat.g5x_index == 1
             at_zero = g54_active and abs(relative_pos[0]) <= tolerance and abs(relative_pos[1]) <= tolerance
         except Exception as e:
@@ -390,7 +483,7 @@ class HandlerClass(StockHandlerClass):
         # inches: nearest 1/16 in. or steel gauge when within THICKNESS_TOLERANCE of one, otherwise decimal inches
         if thickness <= 0:
             return ''  # not set
-        if self.units == 'mm':
+        if self.units != 'in':
             return f'{thickness:g} mm'
         tol = self.THICKNESS_TOLERANCE
         sixteenths = round(thickness * 16)
@@ -450,26 +543,8 @@ class HandlerClass(StockHandlerClass):
             msg = _translate('HandlerClass', 'Cannot open latest file')
             STATUS.emit('error', linuxcnc.OPERATOR_ERROR, f'{head}:\n{msg}:\n{e}\n')
 
-    def feed_units(self):
-        return 'IPM' if self.units == 'in' else 'mm/min'
-
-    def update_cut_volts_label(self):
-        self.set_label(self.w.labelCutVolts, f'Cut Volts: {self.w.cut_volts.value():.1f} V')
-
     def update_cut_feed_rate_label(self):
-        self.set_label(self.w.labelCutFeedRate, f'Cut Feed Rate: {self.w.cut_feed_rate.value():.0f} {self.feed_units()}')
-
-    def update_actual_feed_label(self):
-        try:
-            feed = hal.get_value('motion.feed-inches-per-minute')
-        except Exception as e:
-            if not getattr(self, '_feedError', False):
-                self._feedError = True
-                print('Actual feed label update failed:', e)
-            return
-        if self.units != 'in':
-            feed *= 25.4
-        self.set_label(self.w.labelActualFeed, f'Feed Velocity: {feed:.1f} {self.feed_units()}')
+        self.set_label(self.w.labelCutFeedRate, f'{self.w.cut_feed_rate.value():.1f}')
 
 
 # required handler boiler code
